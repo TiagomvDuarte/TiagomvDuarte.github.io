@@ -1088,3 +1088,102 @@ body {
         left: calc(-1.5rem - 1px);
     }
 }
+
+/* ============================================
+   Hero centrado (estilo página de produto Apple):
+   foto em cima, nome grande, subtítulo, texto e ações.
+   ============================================ */
+.hero-container {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    gap: var(--ds-space-8);
+    max-width: 52rem;
+    padding-top: var(--ds-space-8);
+    padding-bottom: var(--ds-space-16);
+}
+.hero-text {
+    flex: none;
+}
+.hero-image-frame,
+[data-theme] .hero-image-frame {
+    width: 10rem;
+    height: 10rem;
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--ds-color-text) 14%, transparent),
+        0 0 64px color-mix(in srgb, var(--ds-hue-blue) 45%, transparent);
+}
+.hero-image-frame img {
+    object-position: center 12%;
+}
+.hero-greeting {
+    margin-bottom: var(--ds-space-3);
+}
+.hero-name {
+    font-size: clamp(3.25rem, 2rem + 6vw, 6rem);
+    margin-bottom: var(--ds-space-4);
+}
+.hero-title-wrapper {
+    margin-bottom: var(--ds-space-6);
+}
+.hero-description {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 36rem;
+}
+.hero-cta {
+    justify-content: center;
+}
+
+/* Aurora centrada atrás da foto e do nome */
+.hero::before {
+    background:
+        radial-gradient(30rem 22rem at 32% 38%, var(--ds-hue-blue), transparent 70%),
+        radial-gradient(30rem 22rem at 68% 34%, var(--ds-hue-purple), transparent 70%),
+        radial-gradient(28rem 20rem at 50% 72%, var(--ds-hue-indigo), transparent 70%);
+    opacity: 0.45;
+}
+
+/* ============================================
+   Fundo do hero v3: foco de luz no topo + brilho de horizonte em baixo.
+   Mais limpo: duas formas grandes e suaves, sem manchas nos cantos.
+   ============================================ */
+.hero::before {
+    inset: 0;
+    background:
+        radial-gradient(48rem 22rem at 50% -6%, color-mix(in srgb, var(--ds-color-text) 12%, transparent), transparent 70%),
+        radial-gradient(70rem 24rem at 50% 112%, var(--ds-hue-blue), transparent 68%),
+        radial-gradient(44rem 18rem at 78% 112%, var(--ds-hue-purple), transparent 70%),
+        radial-gradient(40rem 16rem at 22% 114%, var(--ds-hue-indigo), transparent 70%);
+    filter: blur(36px);
+    opacity: 0.75;
+    transform: none;
+    animation: horizon 12s ease-in-out infinite alternate;
+}
+[data-theme="light"] .hero::before {
+    opacity: 0.4;
+}
+.hero::after {
+    background: linear-gradient(to bottom, transparent 88%, var(--ds-color-bg));
+}
+@keyframes horizon {
+    from { opacity: 0.6; }
+    to   { opacity: 0.85; }
+}
+
+/* ============================================
+   Fundo do hero v4: gradiente linear simples (preto -> azul muito escuro -> preto)
+   ============================================ */
+.hero::before,
+.hero::after {
+    display: none;
+}
+.hero,
+[data-theme] .hero {
+    background: linear-gradient(
+        180deg,
+        var(--ds-color-bg) 0%,
+        color-mix(in srgb, var(--ds-hue-blue) 22%, var(--ds-color-bg)) 62%,
+        var(--ds-color-bg) 100%
+    );
+}
