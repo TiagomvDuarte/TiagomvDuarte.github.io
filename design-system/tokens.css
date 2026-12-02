@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Design tokens — Apple-inspired design system (genérico)
+   Fonte única de verdade para cor, tipografia, espaço, raio, sombra e motion.
+   Valores marcados [CONFIRMAR] são aproximações a partir de uma captura de
+   ecrã da Apple Store; não foram extraídos do CSS original.
+   ========================================================================== */
+
+:root {
+  /* ---- Cor: superfícies ------------------------------------------------ */
+  --ds-color-bg: #ffffff;
+  --ds-color-bg-alt: #f5f5f7;          /* tiles, faixa de anúncio [CONFIRMAR] */
+  --ds-color-bg-inverse: #000000;      /* tiles escuros */
+  --ds-color-bg-elevated: #ffffff;
+
+  /* ---- Cor: texto ------------------------------------------------------ */
+  --ds-color-text: #1d1d1f;
+  --ds-color-text-secondary: #6e6e73;
+  --ds-color-text-inverse: #f5f5f7;
+
+  /* ---- Cor: interação -------------------------------------------------- */
+  --ds-color-accent: #0071e3;          /* botão primário [CONFIRMAR] */
+  --ds-color-accent-hover: #0077ed;
+  --ds-color-accent-pressed: #0062c3;
+  --ds-color-on-accent: #ffffff;
+  --ds-color-link: #0066cc;            /* links de texto [CONFIRMAR] */
+  --ds-color-link-hover: #0077ed;
+  --ds-color-dark-button: #1d1d1f;     /* botão escuro (ex.: "Continuar") */
+
+  /* ---- Cor: estado / detalhe ------------------------------------------ */
+  --ds-color-badge-new: #bf4800;       /* etiqueta "New" [CONFIRMAR] */
+  --ds-color-border: #d2d2d7;
+  --ds-color-focus-ring: #0071e3;
+
+  /* ---- Tipografia ------------------------------------------------------ */
+  --ds-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+
+  --ds-text-display: clamp(3rem, 2rem + 4.5vw, 5rem);   /* 48 → 80 */
+  --ds-text-h1: clamp(2.5rem, 1.8rem + 3vw, 3.5rem);    /* 40 → 56 */
+  --ds-text-h2: clamp(2rem, 1.6rem + 1.6vw, 2.5rem);    /* 32 → 40 */
+  --ds-text-h3: 1.75rem;                                 /* 28 */
+  --ds-text-lead: 1.3125rem;                             /* 21 */
+  --ds-text-body: 1.0625rem;                             /* 17 */
+  --ds-text-small: 0.875rem;                             /* 14 */
+  --ds-text-micro: 0.75rem;                              /* 12 */
+
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+
+  --ds-leading-tight: 1.05;
+  --ds-leading-heading: 1.1;
+  --ds-leading-body: 1.47;
+
+  --ds-tracking-display: -0.025em;
+  --ds-tracking-heading: -0.015em;
+  --ds-tracking-body: -0.01em;
+
+  /* ---- Espaço (base 4px) ---------------------------------------------- */
+  --ds-space-1: 0.25rem;   /*   4 */
+  --ds-space-2: 0.5rem;    /*   8 */
+  --ds-space-3: 0.75rem;   /*  12 */
+  --ds-space-4: 1rem;      /*  16 */
+  --ds-space-6: 1.5rem;    /*  24 */
+  --ds-space-8: 2rem;      /*  32 */
+  --ds-space-12: 3rem;     /*  48 */
+  --ds-space-16: 4rem;     /*  64 */
+  --ds-space-24: 6rem;     /*  96 */
+  --ds-space-32: 8rem;     /* 128 */
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --ds-container: 1280px;
+  --ds-container-narrow: 980px;
+  --ds-gutter: clamp(1rem, 0.5rem + 2vw, 2.75rem);
+  --ds-nav-height: 3rem;
+
+  /* ---- Raio ------------------------------------------------------------ */
+  --ds-radius-sm: 0.5rem;     /*  8 — inputs */
+  --ds-radius-md: 1.125rem;   /* 18 — cartões pequenos */
+  --ds-radius-lg: 1.75rem;    /* 28 — tiles grandes [CONFIRMAR] */
+  --ds-radius-pill: 980px;    /* botões */
+
+  /* ---- Sombra ---------------------------------------------------------- */
+  --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --ds-shadow-md: 0 6px 24px rgb(0 0 0 / 0.08);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 300ms;
+  --ds-ease: cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* ---- Camadas --------------------------------------------------------- */
+  --ds-z-nav: 100;
+  --ds-z-overlay: 200;
+}
+
+/* Tema escuro: ativado por atributo (sem depender só do sistema) ou pelo SO. */
+[data-theme="dark"] {
+  --ds-color-bg: #000000;
+  --ds-color-bg-alt: #1d1d1f;
+  --ds-color-bg-inverse: #f5f5f7;
+  --ds-color-bg-elevated: #1d1d1f;
+  --ds-color-text: #f5f5f7;
+  --ds-color-text-secondary: #a1a1a6;
+  --ds-color-text-inverse: #1d1d1f;
+  --ds-color-link: #2997ff;
+  --ds-color-link-hover: #64b5ff;
+  --ds-color-dark-button: #f5f5f7;
+  --ds-color-badge-new: #ff9f0a;
+  --ds-color-border: #424245;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ds-color-bg: #000000;
+    --ds-color-bg-alt: #1d1d1f;
+    --ds-color-bg-inverse: #f5f5f7;
+    --ds-color-bg-elevated: #1d1d1f;
+    --ds-color-text: #f5f5f7;
+    --ds-color-text-secondary: #a1a1a6;
+    --ds-color-text-inverse: #1d1d1f;
+    --ds-color-link: #2997ff;
+    --ds-color-link-hover: #64b5ff;
+    --ds-color-dark-button: #f5f5f7;
+    --ds-color-badge-new: #ff9f0a;
+    --ds-color-border: #424245;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-base: 0ms;
+  }
+}

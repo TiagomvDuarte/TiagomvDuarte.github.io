@@ -1,0 +1,24 @@
+/* Paleta de cor de apoio (cores de sistema ao estilo Apple).
+   Extensão local ao design system: usada para ícones, tints e gradientes,
+   nunca para ações (a ação continua a ser --ds-color-accent). */
+:root {
+  --ds-hue-blue: #0071e3;
+  --ds-hue-indigo: #5e5ce6;
+  --ds-hue-purple: #af52de;
+  --ds-hue-pink: #ff2d55;
+  --ds-hue-orange: #ff9500;
+  --ds-hue-green: #28a745;
+  --ds-hue-teal: #30b0c7;
+  --ds-gradient-brand: linear-gradient(90deg, var(--ds-hue-blue), var(--ds-hue-indigo) 45%, var(--ds-hue-purple));
+  --ds-color-on-hue: #ffffff;
+  --ds-color-bg-inverse-raised: rgb(255 255 255 / 0.08);
+}
+[data-theme="dark"] {
+  --ds-hue-blue: #0a84ff;
+  --ds-hue-indigo: #7d7aff;
+  --ds-hue-purple: #bf5af2;
+  --ds-hue-pink: #ff375f;
+  --ds-hue-orange: #ff9f0a;
+  --ds-hue-green: #30d158;
+  --ds-hue-teal: #40c8e0;
+}

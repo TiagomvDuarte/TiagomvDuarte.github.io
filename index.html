@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tiago Duarte | Portofolio</title>
     <link rel="icon" type="image/png" href="assets/logo_blue.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="design-system/tokens.css">
+    <link rel="stylesheet" href="design-system/base.css">
+    <link rel="stylesheet" href="design-system/palette.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,14 +16,13 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <img src="assets/logo_white.png" alt="Tiago Duarte Logo" class="nav-logo-img" id="navLogo">
-            </a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#timeline">Experience</a></li>
+                <li><a href="#thesis">Thesis</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#contact">Contacts</a></li>
             </ul>
             <div class="nav-right">
@@ -64,6 +64,19 @@
             <i class="fas fa-chevron-down"></i>
         </a>
     </section>
+
+    <!-- Stats (desativado por agora; descomentar quando houver números mais fortes)
+    <section class="stats" aria-label="Numbers">
+        <div class="container">
+            <ul class="stats-grid">
+                <li><strong>1+</strong><span>Years in production AI</span></li>
+                <li><strong>5</strong><span>Solution areas</span></li>
+                <li><strong>2</strong><span>Clouds: Azure, Google Cloud</span></li>
+                <li><strong>1</strong><span>Microsoft certification</span></li>
+            </ul>
+        </div>
+    </section>
+    -->
 
     <!-- About Section -->
     <section class="section about" id="about">
@@ -153,6 +166,35 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- Thesis Section -->
+    <section class="section thesis-section" id="thesis">
+        <div class="container">
+            <h2 class="section-title">MSc Thesis</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Zero-Cost Proxies for Efficient Neuroevolution of CNNs via Augmenting Topologies in Breast Cancer Histopathology</h3>
+                        <p class="timeline-place">NOVA Information Management School (IMS) &middot; Supervised by Prof. Leonardo Vanneschi</p>
+                        <p>Neuroevolution of convolutional neural networks that grow from a minimal architecture, using zero-cost proxies to estimate candidate quality without full training. Evaluated on breast cancer histopathology images, with BreakHis as the main dataset and BACH for validation, using patient-level splits.</p>
+                        <div class="project-tags">
+                            <span>Neuroevolution</span>
+                            <span>Neural Architecture Search</span>
+                            <span>Zero-Cost Proxies</span>
+                            <span>NEAT</span>
+                            <span>CNNs</span>
+                            <span>Histopathology</span>
+                            <span>BreakHis</span>
+                            <span>BACH</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -534,6 +576,37 @@
         </div>
     </section>
 
+    <!-- Certifications Section -->
+    <section class="section certs-section" id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon project-icon--logo">
+                        <svg viewBox="0 0 23 23" width="28" height="28" role="img" aria-label="Microsoft">
+                            <rect x="1" y="1" width="10" height="10" fill="#f25022"/>
+                            <rect x="12" y="1" width="10" height="10" fill="#7fba00"/>
+                            <rect x="1" y="12" width="10" height="10" fill="#00a4ef"/>
+                            <rect x="12" y="12" width="10" height="10" fill="#ffb900"/>
+                        </svg>
+                    </div>
+                    <div class="project-info">
+                        <h3>Microsoft Certified: Azure AI Apps and Agents Developer Associate</h3>
+                        <p class="timeline-place">Microsoft &middot; Exam AI-103: Developing AI Apps and Agents on Azure</p>
+                        <p>Validates the ability to design, develop and deploy Azure AI solutions, including generative AI apps and agents, using Python and Microsoft Foundry.</p>
+                        <div class="project-tags">
+                            <span>Microsoft Foundry</span>
+                            <span>Azure AI</span>
+                            <span>AI Agents</span>
+                            <span>Python</span>
+                        </div>
+                        <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/" class="project-link" target="_blank">View Certification <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="section contact-section" id="contact">
         <div class="container">
@@ -559,7 +632,6 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <img src="assets/logo_white.png" alt="Tiago Duarte" class="footer-logo" id="footerLogo">
             <p>&copy; 2025 Tiago Duarte. All rights reserved.</p>
         </div>
     </footer>

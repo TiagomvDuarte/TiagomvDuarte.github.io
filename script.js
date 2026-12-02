@@ -50,8 +50,8 @@
     function getColor() {
         // Sempre dark mode
         return {
-            dot: 'rgba(74,158,237,',
-            line: 'rgba(74,158,237,',
+            dot: 'rgba(41,151,255,',
+            line: 'rgba(41,151,255,',
         };
     }
 
